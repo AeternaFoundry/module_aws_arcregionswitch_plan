@@ -23,6 +23,10 @@ Optional:
             - s3_configuration (optional, block):
                 - bucket_owner (required)
                 - bucket_path (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - triggers (block):
         - action (required)
         - conditions (optional, block):
@@ -345,6 +349,11 @@ EOT
         })))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     triggers = optional(list(object({
       action = string
       conditions = optional(list(object({

@@ -40,6 +40,15 @@ resource "aws_arcregionswitch_plan" "arcregionswitch_plans" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "triggers" {
     for_each = each.value.triggers != null ? each.value.triggers : []
     content {
